@@ -1,0 +1,63 @@
+{
+  "context": {
+    "query": "example bike repair",
+    "device": "mobile",
+    "engine": "synthetic-search",
+    "observed_on": "2026-12-04",
+    "surface": "organic"
+  },
+  "requested_depth": 10,
+  "cells": [
+    "north",
+    "east",
+    "south",
+    "west",
+    "central"
+  ],
+  "observations": [
+    {
+      "query": "example bike repair",
+      "device": "mobile",
+      "engine": "synthetic-search",
+      "observed_on": "2026-12-04",
+      "surface": "organic",
+      "cell": "north",
+      "rank": 4,
+      "observed_depth": 10,
+      "complete": true
+    },
+    {
+      "query": "example bike repair",
+      "device": "mobile",
+      "engine": "synthetic-search",
+      "observed_on": "2026-12-04",
+      "surface": "organic",
+      "cell": "east",
+      "rank": null,
+      "observed_depth": 10,
+      "complete": true
+    },
+    {
+      "query": "example bike repair",
+      "device": "mobile",
+      "engine": "synthetic-search",
+      "observed_on": "2026-12-04",
+      "surface": "organic",
+      "cell": "south",
+      "rank": null,
+      "observed_depth": 5,
+      "complete": false
+    },
+    {
+      "query": "example bike repair",
+      "device": "mobile",
+      "engine": "synthetic-search",
+      "observed_on": "2026-12-04",
+      "surface": "map",
+      "cell": "central",
+      "rank": 2,
+      "observed_depth": 10,
+      "complete": true
+    }
+  ]
+}
