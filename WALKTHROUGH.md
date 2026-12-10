@@ -10,7 +10,7 @@ Every cell is judged against the same context. A capture that differs on any of 
 
 | Field | Value |
 | --- | --- |
-| Query | example bike repair |
+| Query | example car brake and tire shop |
 | Device | mobile |
 | Engine | synthetic-search (fictional) |
 | Observed on | 2026-12-04 |

@@ -1,6 +1,6 @@
 {
   "context": {
-    "query": "example bike repair",
+    "query": "example car brake and tire shop",
     "device": "mobile",
     "engine": "synthetic-search",
     "observed_on": "2026-12-04",
@@ -16,7 +16,7 @@
   ],
   "observations": [
     {
-      "query": "example bike repair",
+      "query": "example car brake and tire shop",
       "device": "mobile",
       "engine": "synthetic-search",
       "observed_on": "2026-12-04",
@@ -27,7 +27,7 @@
       "complete": true
     },
     {
-      "query": "example bike repair",
+      "query": "example car brake and tire shop",
       "device": "mobile",
       "engine": "synthetic-search",
       "observed_on": "2026-12-04",
@@ -38,7 +38,7 @@
       "complete": true
     },
     {
-      "query": "example bike repair",
+      "query": "example car brake and tire shop",
       "device": "mobile",
       "engine": "synthetic-search",
       "observed_on": "2026-12-04",
@@ -49,7 +49,7 @@
       "complete": false
     },
     {
-      "query": "example bike repair",
+      "query": "example car brake and tire shop",
       "device": "mobile",
       "engine": "synthetic-search",
       "observed_on": "2026-12-04",
