@@ -30,6 +30,9 @@ def evaluate(data):
     depth = data["requested_depth"]
     if type(depth) is not int or depth <= 0:
         raise ValueError("Requested depth must be a positive integer")
+    for key in context_fields:
+        if key not in context:
+            raise ValueError(f"missing required field 'context.{key}'")
     if any(not context.get(key) for key in context_fields):
         raise ValueError("A complete comparison context is required")
     date.fromisoformat(context["observed_on"])
