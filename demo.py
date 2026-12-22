@@ -60,7 +60,9 @@ def main():
     try:
         data = json.loads(options.fixture.read_text(encoding="utf-8"))
         result = evaluate(data)
-    except (OSError, TypeError, ValueError, KeyError) as error:
+    except KeyError as error:
+        parser.error(f"missing required field '{error.args[0]}'")
+    except (AttributeError, OSError, TypeError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
 
