@@ -30,6 +30,8 @@ def evaluate(data):
     depth = data["requested_depth"]
     if type(depth) is not int or depth <= 0:
         raise ValueError("Requested depth must be a positive integer")
+    if not isinstance(context, dict):
+        raise ValueError("'context' must be an object")
     for key in context_fields:
         if key not in context:
             raise ValueError(f"missing required field 'context.{key}'")
