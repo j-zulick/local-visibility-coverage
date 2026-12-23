@@ -27,6 +27,13 @@ class ErrorTest(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertIn(f"missing required field 'context.{key}'", result.stderr)
 
+    def test_fixture_of_the_wrong_type_is_named(self):
+        for text in ("[]", "null", "3", '"text"', "true"):
+            with self.subTest(text):
+                result = self.run_demo(text)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("the fixture must be a JSON object", result.stderr)
+
     def test_wrong_shape_does_not_print_a_traceback(self):
         result = self.run_demo('{"requested_depth": 1, "context": []}')
         self.assertEqual(result.returncode, 2)
