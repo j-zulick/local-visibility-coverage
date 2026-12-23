@@ -26,6 +26,8 @@ def classify(row, context, depth):
 
 
 def evaluate(data):
+    if not isinstance(data, dict):
+        raise ValueError("the fixture must be a JSON object")
     context = data["context"]
     depth = data["requested_depth"]
     if type(depth) is not int or depth <= 0:
