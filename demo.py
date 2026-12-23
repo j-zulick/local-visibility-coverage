@@ -30,6 +30,9 @@ def evaluate(data):
     depth = data["requested_depth"]
     if type(depth) is not int or depth <= 0:
         raise ValueError("Requested depth must be a positive integer")
+    for key in context_fields:
+        if key not in context:
+            raise ValueError(f"missing required field 'context.{key}'")
     if any(not context.get(key) for key in context_fields):
         raise ValueError("A complete comparison context is required")
     date.fromisoformat(context["observed_on"])
@@ -60,7 +63,9 @@ def main():
     try:
         data = json.loads(options.fixture.read_text(encoding="utf-8"))
         result = evaluate(data)
-    except (OSError, TypeError, ValueError, KeyError) as error:
+    except KeyError as error:
+        parser.error(f"missing required field '{error.args[0]}'")
+    except (AttributeError, OSError, TypeError, ValueError) as error:
         parser.error(str(error))
     print(json.dumps(result, ensure_ascii=False, indent=2, sort_keys=True))
 
