@@ -93,6 +93,11 @@ class InvalidInput(unittest.TestCase):
             with self.assertRaises(ValueError):
                 evaluate(data)
 
+    def test_context_of_the_wrong_type_is_named(self):
+        for value in (None, [], "query", 5):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "'context' must be an object"):
+                evaluate(dict(fixture(), context=value))
+
 
 class Walkthrough(unittest.TestCase):
     def test_hand_written_grid_matches_program(self):
